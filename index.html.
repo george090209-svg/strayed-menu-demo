@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRAYED MENU V2</title>
+
+<style>
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle,#250000,#050505 70%);
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:1000px;
+}
+
+.menu {
+  width:330px;
+  padding:22px;
+  background:linear-gradient(145deg,#202020,#090909);
+  border:2px solid #ff1717;
+  border-radius:20px;
+  box-shadow:0 0 20px red, inset 0 0 15px #330000;
+  transform:rotateY(-5deg) rotateX(3deg);
+  transition:transform .4s,opacity .3s;
+}
+
+.menu.hidden {display:none}
+
+h1 {
+  text-align:center;
+  color:#ff2020;
+  text-shadow:0 0 12px red;
+  font-size:27px;
+}
+
+.subtitle {
+  text-align:center;
+  color:#888;
+  font-size:11px;
+  margin-bottom:20px;
+}
+
+.section {
+  color:#ff3030;
+  font-size:12px;
+  margin:20px 0 8px;
+  letter-spacing:2px;
+}
+
+.option {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid #383838;
+  font-size:14px;
+}
+
+.switch {
+  width:44px;
+  height:23px;
+  appearance:none;
+  background:#444;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.switch:before {
+  content:"";
+  position:absolute;
+  width:17px;
+  height:17px;
+  background:white;
+  border-radius:50%;
+  top:3px;
+  left:3px;
+  transition:.25s;
+}
+
+.switch:checked {
+  background:#ed1111;
+  box-shadow:0 0 12px red;
+}
+
+.switch:checked:before {
+  transform:translateX(21px);
+}
+
+button {
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  background:#a00000;
+  border:1px solid red;
+  border-radius:8px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:active {background:red}
+
+.status {
+  text-align:center;
+  color:#ff3030;
+  font-size:11px;
+  margin-top:15px;
+}
+
+#openButton {
+  width:150px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="menu" class="menu">
+
+<h1>STRAYED MENU</h1>
+<div class="subtitle">QUEST 3 • V2.0 • LEFT HAND DESIGN</div>
+
+<div class="section">VISUAL DEMO</div>
+
+<div class="option">
+ESP DEMO
+<input class="switch" type="checkbox">
+</div>
+
+<div class="option">
+DISTANCE DEMO
+<input class="switch" type="checkbox">
+</div>
+
+<div class="option">
+PLAYER HIGHLIGHT
+<input class="switch" type="checkbox">
+</div>
+
+<div class="section">MENU SETTINGS</div>
+
+<div class="option">
+RED GLOW
+<input class="switch" type="checkbox" checked>
+</div>
+
+<div class="option">
+ANIMATIONS
+<input class="switch" type="checkbox" checked>
+</div>
+
+<button onclick="closeMenu()">CLOSE MENU</button>
+
+<div class="status">STRAYED MENU V2 • READY</div>
+
+</div>
+
+<button id="openButton" onclick="openMenu()"
+style="display:none">OPEN STRAYED MENU</button>
+
+<script>
+function closeMenu() {
+ document.getElementById("menu").classList.add("hidden");
+ document.getElementById("openButton").style.display="block";
+}
+
+function openMenu() {
+ document.getElementById("menu").classList.remove("hidden");
+ document.getElementById("openButton").style.display="none";
+}
+</script>
+
+</body>
+</html>
