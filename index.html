@@ -3,7 +3,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>STRAYED MENU V3</title>
+<title>STRAYED MENU V5</title>
 
 <style>
 * {box-sizing:border-box}
@@ -202,6 +202,19 @@ PLAYER HIGHLIGHT
 RED GLOW
 <input class="switch" type="checkbox" checked>
 </div>
+
+ <div class="section">VISUAL SETTINGS</div>
+
+<div class="option">
+  MENU SIZE
+  <input type="range" min="50" max="150" value="100"
+  oninput="document.getElementById('menu').style.transform='scale('+this.value/100+')'">
+</div>
+
+<div class="option">
+  RESET MENU
+  <button onclick="location.reload()">RESET</button>
+</div> 
 
 <div class="option">
 ANIMATIONS
