@@ -222,6 +222,44 @@ function openMenu() {
  document.getElementById("openButton").style.display="none";
 }
 </script>
+<script>
+const menu = document.getElementById("menu");
+const dragHandle = menu.querySelector("h1");
 
+let dragging = false;
+let offsetX = 0;
+let offsetY = 0;
+
+dragHandle.style.cursor = "grab";
+dragHandle.style.touchAction = "none";
+
+dragHandle.addEventListener("pointerdown", function(e) {
+  const rect = menu.getBoundingClientRect();
+
+  menu.style.position = "fixed";
+  menu.style.margin = "0";
+  menu.style.transform = "none";
+
+  menu.style.left = rect.left + "px";
+  menu.style.top = rect.top + "px";
+
+  offsetX = e.clientX - rect.left;
+  offsetY = e.clientY - rect.top;
+  dragging = true;
+
+  dragHandle.setPointerCapture(e.pointerId);
+});
+
+dragHandle.addEventListener("pointermove", function(e) {
+  if (!dragging) return;
+
+  menu.style.left = (e.clientX - offsetX) + "px";
+  menu.style.top = (e.clientY - offsetY) + "px";
+});
+
+dragHandle.addEventListener("pointerup", function() {
+  dragging = false;
+});
+</script>
 </body>
 </html>
